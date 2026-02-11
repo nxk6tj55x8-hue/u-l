@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Unsent Letters</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@0;1&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #0f0f12;
+      color: #e6e6e6;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.7;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: auto;
+      padding: 80px 24px;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 400;
+      font-size: 2.4rem;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      color: #9a9a9a;
+      margin-bottom: 60px;
+    }
+
+    .letter {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px;
+      padding: 28px;
+      margin-bottom: 36px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.9s ease;
+    }
+
+    .letter.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .letter h2 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 400;
+      font-size: 1.4rem;
+      margin-bottom: 14px;
+    }
+
+    .letter p {
+      font-size: 0.98rem;
+      color: #d8d8d8;
+    }
+
+    .final {
+      text-align: center;
+      margin-top: 80px;
+      font-style: italic;
+      color: #aaaaaa;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 100px;
+      font-size: 0.8rem;
+      color: #6f6f6f;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+
+    <h1>Unsent Letters</h1>
+    <div class="subtitle">
+      Things I never said out loud.  
+      Not because they weren’t real — but because timing matters.
+    </div>
+
+    <div class="letter">
+      <h2>What I didn’t understand then</h2>
+      <p>
+        I thought strength meant holding on tighter.  
+        I didn’t realize sometimes strength is knowing when to soften.  
+        I see now how heavy things were for you.
+      </p>
+    </div>
+
+    <div class="letter">
+      <h2>The part I played</h2>
+      <p>
+        I stayed quiet where I should’ve listened.  
+        I tried to fix things when I should’ve just been present.  
+        That’s on me — no excuses.
+      </p>
+    </div>
+
+    <div class="letter">
+      <h2>What I still respect</h2>
+      <p>
+        Your resilience.  
+        The way you carry yourself even when tired.  
+        The honesty you demanded — even when it was uncomfortable.
+      </p>
+    </div>
+
+    <div class="final">
+      This isn’t an invitation.  
+      It’s just honesty — without expectation.
+    </div>
+
+    <footer>
+      If this reaches you, that’s enough.
+    </footer>
+
+  </div>
+
+  <script>
+    const letters = document.querySelectorAll('.letter');
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.2 });
+
+    letters.forEach(letter => observer.observe(letter));
+  </script>
+</body>
+</html>
